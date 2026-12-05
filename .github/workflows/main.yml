@@ -1,4 +1,3 @@
-
 name: Build and Release
 
 on:
@@ -104,6 +103,8 @@ jobs:
 
       # Build RSSHub
       - name: Build RSSHub
+        env:
+          NODE_OPTIONS: "--import data:text/javascript,if(!globalThis.Temporal){globalThis.Temporal={Now:{instant:()=>({epochMilliseconds:Date.now()})}};}"
         run: |
           cd source_repo
           pnpm run build
